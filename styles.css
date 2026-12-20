@@ -182,6 +182,10 @@ html:not(.has-3d) #scene { display: none; }
   --fs: min(calc(91vw / var(--em, 6)), 46vh);
   height: var(--stage); display: flex; align-items: flex-end; justify-content: center;
 }
+/* tiles that flip the last section's colour into this one (blend.js) */
+.stage { position: relative; }
+.blend { position: absolute; left: 0; top: -1px; width: 100%; height: calc(var(--stage) - var(--fs)); }
+html:not(.has-3d) .blend { display: none; }
 .stage h2 { font: 800 var(--fs)/1 var(--display); letter-spacing: -.045em; white-space: nowrap; }
 .has-titles .stage h2 { color: transparent; } /* titles.js draws it in 3D */
 #morbius, #contact { --em: 5.1; } #projects { --em: 5.15; } #experience { --em: 6.75; } #skills { --em: 4.2; }
@@ -279,6 +283,8 @@ code { font: 400 .88em/1 var(--mono); background: var(--plastic); color: var(--p
 }
 .mail:hover { text-decoration-thickness: 8px; }
 main #contact.face > .body { padding-bottom: 2.5rem; }
+/* tall enough that the page can scroll Contact's title up to its resting place */
+#contact > .body { min-height: calc(100vh - var(--rest) - min(calc(91vw / var(--em)), 46vh)); }
 
 /* ---------- Photos turn into place like a cube face as they scroll in ---------- */
 @media (prefers-reduced-motion: no-preference) {
