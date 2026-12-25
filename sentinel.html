@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" style="--accent:#0a84ff">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentinel · Subhan Abrar</title>
+  <meta name="description" content="Sentinel is a laptop theft detection system: it arms itself when you walk away, sounds a siren if the laptop is moved, and sends photos to your phone.">
+  <meta name="theme-color" content="#05070a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/saira-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="project.css">
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+</head>
+<body class="sentinel">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="bar glass" aria-label="Site">
+    <a href="index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> All projects</a>
+    <a href="index.html">Subhan Abrar</a>
+  </nav>
+  <main id="main">
+    <section class="hero">
+      <canvas id="holo" aria-hidden="true"></canvas>
+      <div class="hero-text">
+        <h1 data-letters>Sentinel</h1>
+        <p class="lede">Arms itself when you walk away from your laptop, sounds a siren if someone moves it, and sends you their photo.</p>
+        <p class="meta">Personal project, December 2026. Working prototype for a Windows laptop with an iPhone companion app.</p>
+        <ul class="tags" aria-label="Tools"><li>Python</li><li>OpenCV</li><li>Flask</li><li>Multithreading</li><li>State machines</li><li>React Native (Expo)</li></ul>
+      </div>
+      <div class="panel glass" role="group" aria-label="Try Sentinel">
+        <div class="state" aria-live="polite">
+          <svg id="stateIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+          <div><strong id="stateName">Off</strong><span id="stateLine">Walk away to arm it</span></div>
+        </div>
+        <div class="btns">
+          <button class="b go" id="walk" type="button">Walk away</button>
+          <button class="b" id="grab" type="button" disabled>Grab the laptop</button>
+          <button class="b" id="lights" type="button" disabled>Switch the lights</button>
+          <button class="b" id="lid" type="button" disabled>Shut the lid</button>
+          <button class="b" id="stop" type="button" disabled>Stop alarm</button>
+        </div>
+        <div class="meters" aria-hidden="true">
+          <div><div class="meter-top"><span>Picture change</span><span id="cFrozen"></span></div><div class="track"><i id="mChange"></i><b></b></div></div>
+          <div><div class="meter-top"><span>Picture slide</span><span id="cMoved"></span></div><div class="track"><i id="mSlide"></i><b></b></div></div>
+        </div>
+        <canvas class="film" id="film" width="800" height="120" aria-hidden="true"></canvas>
+        <small>A simulation of the real rules, five checks a second. The strip holds the last 10 frames.</small>
+      </div>
+    </section>
+
+    <section class="why">
+      <h2 data-letters>Why I built it</h2>
+      <p class="big" data-words>I got anxious leaving my laptop in the library, even for a quick trip to the bathroom. I wanted something that would watch it without my having to remember to turn it on.</p>
+    </section>
+
+    <section class="story">
+      <div class="story-stage"><canvas id="story" aria-hidden="true"></canvas></div>
+      <div>
+        <h2 data-letters>How it works</h2>
+        <ol class="acts">
+          <li>I walk away with my phone. Out of Bluetooth range, Windows Dynamic Lock locks the laptop.</li>
+          <li>Sentinel sees the lock and arms itself. Windows + L or the phone app also work.</li>
+          <li>The webcam compares about five frames a second.</li>
+          <li>If the laptop is moved or the lid is shut, a siren starts. It keeps going with the lid closed.</li>
+          <li>The last 10 frames are saved, so the photos include the moments before it was touched.</li>
+          <li>My phone gets an alert. The app shows the photos and a Stop button over Wi-Fi.</li>
+          <li>Unlocking the laptop, entering a PIN or tapping Stop turns it off.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-letters>The phone app</h2>
+      <ul class="phones">
+        <li><figure><img src="assets/img/sentinel-off.webp" width="560" height="1176" alt="Sentinel phone app, off screen" loading="lazy" style="border:0;background:none;border-radius:0"><figcaption>Off</figcaption></figure></li>
+        <li><figure><img src="assets/img/sentinel-arming.webp" width="560" height="1176" alt="Sentinel phone app, arming screen" loading="lazy" style="border:0;background:none;border-radius:0"><figcaption>Arming</figcaption></figure></li>
+        <li><figure><img src="assets/img/sentinel-armed.webp" width="560" height="1176" alt="Sentinel phone app, armed screen" loading="lazy" style="border:0;background:none;border-radius:0"><figcaption>Armed</figcaption></figure></li>
+        <li><figure><img src="assets/img/sentinel-alarm.webp" width="560" height="1176" alt="Sentinel phone app, alarm screen" loading="lazy" style="border:0;background:none;border-radius:0"><figcaption>Alarm, with photos and a Stop button</figcaption></figure></li>
+        <li><figure><img src="assets/img/sentinel-stopped.webp" width="560" height="1176" alt="Sentinel phone app, stopped screen" loading="lazy" style="border:0;background:none;border-radius:0"><figcaption>Stopped</figcaption></figure></li>
+      </ul>
+      <p class="muted gap">App screens, recreated with illustrated people in the photos. I built the phone app with AI assistance; my focus was the Python detection system.</p>
+    </section>
+
+    <section class="rows">
+      <h2 data-letters>The interesting engineering</h2>
+      <div class="two mid">
+        <div class="prose">
+          <h3>Telling a moved laptop from a person walking by</h3>
+          <p data-words>Checking how much the picture changed was not enough, because people and light switches change it too. I added phase correlation, which measures how far the whole picture slid between frames.</p>
+          <p data-words>The alarm needs a large change and a large slide, two checks in a row.</p>
+        </div>
+        <figure><pre class="code glass" tabindex="0"><code>score = cv2.<span class="f">absdiff</span>(oldGray, gray).<span class="f">mean</span>()
+
+answer = cv2.<span class="f">phaseCorrelate</span>(oldGray, gray)
+shift = answer[<span class="n">0</span>]
+moveX = shift[<span class="n">0</span>]
+moveY = shift[<span class="n">1</span>]
+slide = <span class="f">abs</span>(moveX) + <span class="f">abs</span>(moveY)</code></pre><figcaption>Two measurements per frame: how much the picture changed, and how far it slid.</figcaption></figure>
+      </div>
+      <div class="two mid">
+        <div class="chart glass">
+          <svg id="log" viewBox="0 0 600 425" role="img" aria-label="Two line charts from a real test log of 48 checks. Turning the lights on changes brightness by 124 but the picture slides less than one pixel. Closing the lid slides the picture 208 pixels, then both values stay at exactly zero."></svg>
+          <p class="readout" id="readout">48 checks in a row from a real test log, about 0.2 s apart</p>
+        </div>
+        <div class="prose">
+          <h3>False alarms from the lights</h3>
+          <p data-words>Switching off the lights set off an early version. Logging the numbers during a test showed why: a light switch changes the picture, but moving the laptop slides it.</p>
+          <h3>Finding a closed lid</h3>
+          <p data-words>I assumed a closed lid would look black. The log showed the camera actually froze on one image, with a difference of exactly 0.0. A live picture never did that in the test, so Sentinel treats three frozen checks in a row as a closed lid.</p>
+        </div>
+      </div>
+      <div class="two mid">
+        <figure><pre class="code glass" tabindex="0"><code><span class="k">if</span> score &lt; frozenCutoff:
+    frozenCount = frozenCount + <span class="n">1</span>
+<span class="k">else</span>:
+    frozenCount = <span class="n">0</span>
+
+<span class="k">if</span> score &gt; scoreCutoff <span class="k">and</span> slide &gt; slideCutoff:
+    movedCount = movedCount + <span class="n">1</span>
+<span class="k">else</span>:
+    movedCount = <span class="n">0</span>
+
+<span class="k">if</span> movedCount &gt;= <span class="n">2</span>:
+    <span class="f">soundAlarm</span>()
+<span class="k">elif</span> frozenCount &gt;= <span class="n">3</span>:
+    <span class="f">soundAlarm</span>()</code></pre><figcaption>One odd frame is ignored. It takes two moving checks or three frozen ones in a row.</figcaption></figure>
+        <div class="prose">
+          <h3>Staying awake</h3>
+          <p data-words>Closing a laptop normally puts it to sleep, which would silence the alarm. Sentinel changes the lid setting while armed and restores the original afterwards. The original is saved to a file, so it can be restored after a crash too.</p>
+          <h3>Doing several things at once</h3>
+          <p data-words>The camera loop, the server that talks to the phone, the lock detector and the PIN entry run at the same time. They share one state: off, arming, armed, alarm or stopped.</p>
+        </div>
+      </div>
+      <div class="two mid">
+        <div class="prose">
+          <h3>Keeping the moments before the alarm</h3>
+          <p data-words>The useful photo is often from just before the laptop was touched. Sentinel always holds on to the most recent frames and throws the rest away.</p>
+        </div>
+        <figure><pre class="code glass" tabindex="0"><code>photos.<span class="f">append</span>(result[<span class="n">1</span>])
+<span class="k">if</span> <span class="f">len</span>(photos) &gt; <span class="n">10</span>:
+    photos.<span class="f">pop</span>(<span class="n">0</span>)</code></pre><figcaption>Only the last 10 frames stay in memory, and they are saved only if the alarm goes off.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="two">
+      <h2 data-letters>What's next</h2>
+      <ul class="bullets"><li>Work when the phone and laptop are on different networks. Stop and photos currently need the same Wi-Fi.</li><li>Add a login between the phone and laptop</li><li>Run from a tray icon instead of a console window</li><li>Set up a PIN and alerts for each user</li></ul>
+    </section>
+  </main>
+  <footer class="next">
+    <a class="glass" href="gesture-control.html"><span>Next project</span><strong>Gesture Control</strong></a>
+    <a class="glass" href="mailto:s4abrar@uwaterloo.ca"><span>Email me</span><strong>s4abrar@<wbr>uwaterloo.ca</strong></a>
+  </footer>
+  <p class="copied" id="copied" role="status"></p>
+  <script src="email.js" type="module"></script>
+  <script src="text.js" type="module"></script>
+  <script src="sentinel.js" type="module"></script>
+  <script src="story.js" type="module"></script>
+</body>
+</html>

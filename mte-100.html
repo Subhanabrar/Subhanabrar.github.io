@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" style="--accent:#5aa9ff">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MTE 100: SolidWorks and AutoCAD · Subhan Abrar</title>
+  <meta name="description" content="SolidWorks and AutoCAD coursework by Subhan Abrar for MTE 100 at the University of Waterloo.">
+  <meta name="theme-color" content="#05070a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/saira-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="project.css">
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+</head>
+<body class="cad">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="bar glass" aria-label="Site">
+    <a href="index.html#coursework"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Coursework</a>
+    <a href="index.html">Subhan Abrar</a>
+  </nav>
+  <main id="main">
+    <section class="hero hero-split">
+      <div class="hero-text">
+        <h1 data-letters>MTE 100</h1>
+        <p class="lede">Mechanical design coursework, from pencil sketches to parametric parts and full assemblies.</p>
+        <p class="meta">University of Waterloo, Fall 2026</p>
+        <ul class="tags" aria-label="Tools"><li>SolidWorks</li><li>AutoCAD</li><li>Assemblies</li><li>Drawings and GD&amp;T</li><li>Hand sketching</li></ul>
+      </div>
+      <figure><img src="assets/img/cad-keychain.webp" width="1400" height="1098" alt="SolidWorks model of a bike chain link keychain with a key ring holding a small Rubik’s cube."><figcaption>A chain link keychain I designed in SolidWorks, with a small Rubik’s cube on the ring</figcaption></figure>
+    </section>
+
+    <section>
+      <h2 data-letters>Sketch to CAD: shaft guide</h2>
+      <div class="sheet">
+        <figure class="paper"><img src="assets/img/cad-shaft-guide.webp" width="1500" height="1136" alt="AutoCAD drawing of the shaft guide at 1 to 2 scale with dimensions in inches and a title block." loading="lazy"><figcaption data-words>AutoCAD: a fully dimensioned drawing with radius, diameter and chamfer callouts, a 1-12 UNF thread note and centrelines for every hole</figcaption></figure>
+        <figure><img src="assets/img/sketch-shaft-guide.webp" width="1400" height="938" alt="Pencil drawing of the same shaft guide with dimensions and a hand-lettered title block." loading="lazy"><figcaption data-words>The same part drawn by hand three weeks earlier: aluminum, 1/2 inch thick, dimensioned in inches</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-letters>Measured with calipers</h2>
+      <div class="sheet">
+        <figure class="paper"><img src="assets/img/cad-caliper.webp" width="1530" height="1162" alt="AutoCAD drawing of a turned part with top, front and section views, dimensioned in millimetres." loading="lazy"><figcaption data-words>AutoCAD at 1:1 in millimetres, with a hatched section view showing the bore and side hole</figcaption></figure>
+        <figure><img src="assets/img/sketch-caliper.webp" width="820" height="1170" alt="Pencil sketch of the same part in three views with caliper measurements." loading="lazy"><figcaption data-words>My sketch, with the measurements I took from the real part</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="two mid">
+      <div>
+        <div class="swap" id="trunnion">
+          <figure class="paper"><img src="assets/img/cad-trunnion-long.webp" width="1200" height="877" alt="Trunnion in the Long and Thin configuration." loading="lazy"><img src="assets/img/cad-trunnion-short.webp" width="1200" height="886" alt="Trunnion in the Short and Thick configuration." loading="lazy"></figure>
+        </div>
+        <div class="btns gap" style="margin-top:1rem">
+          <button class="b" type="button" data-alt="" aria-pressed="true">Long and Thin</button>
+          <button class="b" type="button" data-alt="1" aria-pressed="false">Short and Thick</button>
+        </div>
+      </div>
+      <div class="prose">
+        <h2 data-letters>One model, two parts</h2>
+        <p data-words>A galvanized-steel brake balance trunnion built as a single parametric part. Global variables for shaft diameter, brace diameter and shaft length drive the geometry, so both versions come from the same model.</p>
+        <p data-words>The 3/8-24 tapped holes were placed with Hole Wizard, with thread callouts and a near-side countersink.</p>
+      </div>
+    </section>
+
+    <section class="two mid">
+      <div class="prose">
+        <h2 data-letters>Can crusher assembly</h2>
+        <p data-words>A housing with a guide slot, a crushing plate and a handle linkage. I modelled each part separately, then used mates to control how they sit and move.</p>
+        <p data-words>Dimensioned drawings with GD&amp;T came straight from the models.</p>
+      </div>
+      <figure class="paper"><img src="assets/img/cad-crusher.webp" width="1200" height="944" alt="SolidWorks assembly of a can crusher: a rectangular housing with an internal plate and a T-shaped handle." loading="lazy"><figcaption data-words>The assembled can crusher</figcaption></figure>
+    </section>
+
+    <section class="two mid">
+      <figure><img src="assets/img/cad-mug.webp" width="900" height="1098" alt="SolidWorks model of a lilac mug that changes from a round rim to a square base, with a handle and the name Subhan Abrar on the side." loading="lazy"></figure>
+      <div class="prose">
+        <h2 data-letters>A mug of my own</h2>
+        <p data-words>My own design in SolidWorks: a round rim that blends into a rounded square base, a curved handle, and my name on the side.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="next">
+    <a class="glass" href="morbius.html"><span>Next project</span><strong>Morbius, the MTE 100 / 121 final project</strong></a>
+    <a class="glass" href="mailto:s4abrar@uwaterloo.ca"><span>Email me</span><strong>s4abrar@<wbr>uwaterloo.ca</strong></a>
+  </footer>
+  <p class="copied" id="copied" role="status"></p>
+  <script src="email.js" type="module"></script>
+  <script src="text.js" type="module"></script>
+  <script src="swap.js" type="module"></script>
+</body>
+</html>

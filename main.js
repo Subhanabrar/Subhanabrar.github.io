@@ -1,7 +1,10 @@
 /* Choreography: scroll position drives the cube; the page reads fine without it. */
+import { wall } from './wall.js';
+
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const canvas = document.getElementById('scene');
 const sections = [...document.querySelectorAll('main .face')];
+const stops = [...document.querySelectorAll('main [data-face]')];
 const navLinks = [...document.querySelectorAll('.facenav a')];
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -12,8 +15,8 @@ const lerp = (a, b, t) => a + (b - a) * t;
 let current = '';
 function markNav() {
   const line = innerHeight * 0.6;
-  let s = sections[0];
-  for (const x of sections) if (x.getBoundingClientRect().top <= line) s = x;
+  let s = stops[0];
+  for (const x of stops) if (x.getBoundingClientRect().top <= line) s = x;
   if (s.dataset.face === current) return;
   current = s.dataset.face;
   for (const a of navLinks) {
@@ -43,10 +46,7 @@ function start() {
   const heads = sections.map((s) => s.querySelector('.stage h2'));
   // where a title rests after a jump to its section, in screens from the middle
   const bodies = sections.map((x) => x.querySelector('.body'));
-  const restAt = () => (small.matches ? -0.04 : -0.19);
-  let titles = null;
-  import('./titles.js').then((mod) => mod.createTitles(cube, sections, reduce)).then((fn) => { titles = fn; })
-    .catch((err) => console.warn('3D titles unavailable, showing plain ones.', err));
+  const restAt = () => (small.matches ? -0.04 : 0.13 + heads[1].offsetHeight / innerHeight / 2 - 0.5);
   const small = matchMedia('(max-width: 900px)');
   const tilt = new THREE.Quaternion(), tiltEuler = new THREE.Euler();
 
@@ -60,7 +60,7 @@ function start() {
     }
     return phone
       ? { x: 0, y: 1.9, s: (view.halfW * 2 * 0.56) / 4.5, ty: -0.52 }
-      : { x: -0.54, y: -0.24, s: Math.min(view.halfW * 2 * 0.36, view.halfH * 2 * 0.66) / 4.5, ty: -0.5 };
+      : { x: 0.76, y: 0, s: Math.min(view.halfW * 2 * 0.15, view.halfH * 2 * 0.25) / 4.5, ty: -0.5 };
   }
 
   // ---------- read scroll into a target pose ----------
@@ -80,8 +80,8 @@ function start() {
       p = (r.top + r.height / 2 - vh / 2) / vh;
       lift = r.height / vh + (small.matches ? 0.34 : 0.4); // clear space above the title
     }
-    // on phones the cube sits above the title and scrolls away with it
-    if (small.matches && i > 0) b.y = -2 * p + lift;
+    // the cube travels with the title and scrolls away with it: above it on phones, beside it otherwise
+    if (i > 0) b.y = -2 * p + (small.matches ? lift : 0.03);
     const t = i === 0 ? 1 : 1 - smooth(p, end, end + 0.74);
     const mid = i === 0 || reduce.matches ? 0 : Math.min(1 - smooth(p, end + 0.38, end + 0.8), smooth(p, end + 0.1, end + 0.38));
     target.x = lerp(lerp(a.x, b.x, t), 0, mid);
@@ -132,7 +132,7 @@ function start() {
   canvas.addEventListener('pointerup', (e) => {
     if (drag && drag.moved < 6) {
       const f = cube.pick(e.clientX, e.clientY);
-      if (f) document.getElementById(sections[order.indexOf(f)].id).scrollIntoView();
+      if (f) stops.find((s) => s.dataset.face === f).scrollIntoView();
     }
     endDrag();
   });
@@ -148,7 +148,7 @@ function start() {
   const now = { x: 0, y: 0, s: 1, ty: 0, burst: 0, scrub: 0, mx: 0, my: 0, q: new THREE.Quaternion() };
   const intro = { zoom: 0 }; // 1 = cube fills the screen, 0 = docked
   const eu = new THREE.Euler(), qs = new THREE.Quaternion();
-  let last = performance.now();
+  let last = performance.now(), gone = false;
 
   function frame(t) {
     const dt = Math.min(0.05, (t - last) / 1000);
@@ -181,8 +181,13 @@ function start() {
     tilt.setFromEuler(tiltEuler.set(0.4, now.ty, 0));
     root.quaternion.copy(qs).multiply(tilt).multiply(now.q);
     cube.pose({ burst: now.burst, scrub: now.scrub, scrubFace: target.face });
-    if (titles) titles(dt, restAt(), now.mx, now.my);
-    cube.render();
+    const size = root.scale.x, midX = (root.position.x / view.halfW + 1) / 2 * innerWidth, midY = (1 - root.position.y / view.halfH) / 2 * innerHeight;
+    wall.cube = [midX, midY, size / view.halfH * innerHeight * 1.5];
+    wall.burst = z > 0.02 ? 0 : now.burst;
+    // nothing to draw once the cube has scrolled away
+    const away = Math.abs(root.position.y) > view.halfH + size * 3.2 && now.burst < 0.01;
+    if (!away || !gone) cube.render();
+    gone = away;
     requestAnimationFrame(frame);
   }
 
@@ -231,6 +236,7 @@ function start() {
     await play(undo, ms, (el) => { time.textContent = `${(el / 1000).toFixed(2)} s`; });
     cube.reset();
     label.textContent = 'Solved in';
+    wall.solved(wall.cube[0], wall.cube[1]);
     btn.disabled = false;
   }
 

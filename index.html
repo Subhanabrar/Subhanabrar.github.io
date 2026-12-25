@@ -5,37 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Subhan Abrar · Mechatronics Engineering, Waterloo</title>
   <meta name="description" content="Subhan Abrar, Mechatronics Engineering student at the University of Waterloo. Projects, experience and contact.">
-  <meta name="theme-color" content="#f3f4f6">
+  <meta name="theme-color" content="#07080b">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/saira-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css">
   <link rel="stylesheet" href="styles.css">
   <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 </head>
 <body>
   <a class="skip" href="#home">Skip to content</a>
 
+  <canvas id="wall" aria-hidden="true"></canvas>
   <canvas id="scene" aria-hidden="true"></canvas>
 
   <nav class="facenav" aria-label="Sections">
     <ul>
       <li><a href="#home" data-face="U" style="--c:var(--white)"><span class="chip" aria-hidden="true"></span><span class="nav-label">Home</span></a></li>
-      <li><a href="#morbius" data-face="R" style="--c:var(--red)"><span class="chip" aria-hidden="true"></span><span class="nav-label">Morbius</span></a></li>
       <li><a href="#projects" data-face="B" style="--c:var(--blue)"><span class="chip" aria-hidden="true"></span><span class="nav-label">Projects</span></a></li>
       <li><a href="#experience" data-face="L" style="--c:var(--orange)"><span class="chip" aria-hidden="true"></span><span class="nav-label">Experience</span></a></li>
+      <li><a href="#coursework" data-face="R" style="--c:var(--red)"><span class="chip" aria-hidden="true"></span><span class="nav-label">Coursework</span></a></li>
       <li><a href="#skills" data-face="F" style="--c:var(--green)"><span class="chip" aria-hidden="true"></span><span class="nav-label">Skills</span></a></li>
       <li><a href="#contact" data-face="D" style="--c:var(--yellow)"><span class="chip" aria-hidden="true"></span><span class="nav-label">Contact</span></a></li>
     </ul>
   </nav>
 
   <main>
-    <!-- HOME · white face -->
-    <section class="face face-white" id="home" data-face="U" aria-labelledby="home-title">
-      <h1 id="home-title" class="name"><span>Subhan</span> <span>Abrar</span></h1>
+    <!-- HOME -->
+    <section class="face" id="home" data-face="U" aria-labelledby="home-title">
+      <h1 id="home-title" class="name" data-letters>Subhan Abrar</h1>
       <div class="body">
-      <p class="pitch">I'm a Mechatronics Engineering student at the University of Waterloo.</p>
+      <p class="pitch">I build <span class="flipper"><span>a laptop that guards itself.</span><span aria-hidden="true">a robot that vacuums.</span><span aria-hidden="true">hands-free PC controls.</span><span aria-hidden="true">firmware for a race team.</span></span></p>
+      <p class="study">Mechatronics Engineering, University of Waterloo</p>
       <div class="actions">
-        <a class="btn btn-solid" href="mailto:s4abrar@uwaterloo.ca">
+        <a class="btn btn-solid" href="#projects">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" fill="currentColor"/></svg>
+          See my projects
+        </a>
+        <a class="btn" href="mailto:s4abrar@uwaterloo.ca">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v11H3zM3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
           Email me
         </a>
@@ -58,9 +65,9 @@
       </div>
       <dl class="facts">
         <div><dt>Now</dt><dd>Firmware team, Waterloo Formula Electric</dd></div>
-        <div><dt>Studying</dt><dd>BASc Mechatronics Engineering (Co-op), expected April 2031</dd></div>
+        <div><dt>Degree</dt><dd>BASc (Co-op), expected April 2031</dd></div>
         <div><dt>Award</dt><dd>President's Scholarship of Distinction</dd></div>
-        <div><dt>Latest build</dt><dd><a href="#morbius">Morbius, an autonomous vacuum robot</a></dd></div>
+        <div><dt>Latest build</dt><dd><a href="sentinel.html">Sentinel, laptop theft detection</a></dd></div>
         <div><dt>Based in</dt><dd>Waterloo and Markham, Ontario</dd></div>
       </dl>
       <div class="solver" hidden>
@@ -74,280 +81,160 @@
       </div>
     </section>
 
-    <!-- MORBIUS · red face -->
-    <section class="face face-red" id="morbius" data-face="R" aria-labelledby="morbius-title">
-      <div class="stage"><h2 id="morbius-title">Morbius</h2></div>
-      <div class="body">
-      <p class="lede">An autonomous vacuum robot that sweeps a room column by column, steering around obstacles and collecting debris.</p>
-      <p class="meta">MTE 100 / 121 · Team of 4 · Fall 2026</p>
-      <ul class="tags" aria-label="Tools">
-        <li>VEX IQ</li><li>C++</li><li>SolidWorks</li><li>3D printing</li>
-      </ul>
-
-      <div class="demo">
-        <figure class="shot">
-          <video controls playsinline preload="none" width="720" height="1280" poster="assets/img/morbius-demo-poster.webp" aria-label="Demo video: Morbius driving around a carpeted room, bumping into walls and turning. No sound.">
-            <source src="assets/video/morbius-demo.mp4" type="video/mp4">
-            <a href="assets/video/morbius-demo.mp4">Download the demo video</a>
-          </video>
-          <figcaption>Our demo run: Morbius finding its way around obstacles on its own</figcaption>
-        </figure>
-        <figure class="shot">
-        <img src="assets/img/morbius-labelled.webp" width="670" height="744" alt="The finished Morbius robot with hand-written labels: brain, two-motor drivetrain, two sweepers, bumper sensor and the vacuum storage container on top." loading="lazy">
-        <figcaption>The final team robot, labelled.</figcaption>
-        </figure>
-      </div>
-
-      <div class="split">
-        <div>
-          <h3>The brief</h3>
-          <p>Prove that a robot can navigate an unfamiliar room full of obstacles and pick up loose debris, using a two-motor drivetrain, bumper sensing, two chain-driven sweepers and a 3D-printed vacuum.</p>
-        </div>
-        <div>
-          <h3>My part</h3>
-          <ul class="bullets">
-            <li>Designed the vacuum system and 3D printed it, with a teammate</li>
-            <li>Brainstormed the path-finding algorithm</li>
-            <li>Wrote <code>sweepColumn()</code> and <code>howLong()</code> in C++</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3>Designing the vacuum</h3>
-      <p>Our first concept relied on the Venturi effect, which can't make much suction without powerful motors. We switched to pulling air straight through the unit with a fan, with a mesh to trap debris in a removable container.</p>
-      <div class="pair">
-        <figure class="shot shot-light">
-          <img src="assets/img/vacuum-concept.webp" width="256" height="253" alt="Early CAD concept of the cleaning system seen from above, with sweepers at the front and a vacuum unit behind." loading="lazy">
-          <figcaption>Early team concept</figcaption>
-        </figure>
-        <figure class="shot shot-light">
-          <img src="assets/img/vacuum-final-cad.webp" width="243" height="218" alt="Final CAD of the printed vacuum: angled intake tube, storage container and fan housing." loading="lazy">
-          <figcaption>Final printed design: angled intake, container, fan housing</figcaption>
-        </figure>
-      </div>
-
-      <h3>When the plan failed</h3>
-      <p>The centrifugal fan blades we printed were too thin and failed. The 10,000 RPM motor and battery we planned were too big to fit on the robot. After talking it through with a professor, we used a 12 V computer fan with a battery pack, a switch and wire block connectors. It picked up small pieces of paper, which was enough for a proof of concept.</p>
-      <div class="pair">
-        <figure class="shot">
-          <img src="assets/img/vacuum-fan-wiring.webp" width="485" height="355" alt="Computer fan, 12 volt AA battery pack, switch and wire block connectors laid out on a table." loading="lazy">
-          <figcaption>Fan, battery pack and wiring</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/img/vacuum-mounted.webp" width="486" height="354" alt="The vacuum unit mounted on the back of the VEX robot, tilted toward the floor." loading="lazy">
-          <figcaption>Vacuum mounted and tilted toward the floor</figcaption>
-        </figure>
-      </div>
-
-      <h3>How it cleans a room</h3>
-      <p>No map, no memory. The robot starts in a corner and treats the room as a row of columns, working across one at a time. When it can't go right any more, it starts a new cycle facing the other way.</p>
-      <figure class="shot sweep" id="sweep">
-        <svg viewBox="0 0 760 520" role="img" aria-label="Top-down animation of a room with two pieces of furniture. The robot starts in the bottom left corner and sweeps the floor one column at a time, going around the furniture.">
-          <rect class="floor" x="40" y="40" width="680" height="440" rx="6"/>
-          <path class="grid" d="M108 40V480M176 40V480M244 40V480M312 40V480M380 40V480M448 40V480M516 40V480M584 40V480M652 40V480"/>
-          <path class="covered" d="M74 445V75H142V445H142.2V75H210V445H210.2V75H210.2V225H278V445H278.2V225H346V445H346.2V225H414V445H414.2V75H482V305H482.2V75H550V305H550.2V75H618V445H618.2V75H686V445H686.2V75" pathLength="1"/>
-          <path class="track" d="M74 445V75H142V445V75H210V445V75V225H278V445V225H346V445V225H414V445V75H482V305V75H550V305V75H618V445V75H686V445V75" pathLength="1"/>
-          <g class="furniture"><rect x="248" y="40" width="128" height="148" rx="10"/><rect x="452" y="342" width="128" height="138" rx="10"/><path d="M262 54h100v120H262zM466 356h100v110H466z"/></g>
-          <g class="bot" transform="translate(686 75)">
-            <rect x="-25" y="-18" width="50" height="46" rx="7" fill="#121214"/>
-            <rect x="-30" y="-6" width="8" height="24" rx="3" fill="#0b4fc0"/><rect x="22" y="-6" width="8" height="24" rx="3" fill="#0b4fc0"/>
-            <rect x="-15" y="6" width="30" height="16" rx="3" fill="#f3f4f6"/>
-            <g class="brush" transform="translate(-13 -14)"><path d="M-8 0H8M0-8V8" stroke="#ff6a13" stroke-width="4" stroke-linecap="round"/></g>
-            <g class="brush" transform="translate(13 -14)"><path d="M-8 0H8M0-8V8" stroke="#ff6a13" stroke-width="4" stroke-linecap="round"/></g>
-            <rect class="bumper" x="-30" y="-31" width="60" height="7" rx="3.5" fill="#b90f2b"/>
-          </g>
-        </svg>
-        <ol class="sweep-steps">
-          <li data-step="drive">Drive until the bumper hits</li>
-          <li data-step="step">Step into the next column</li>
-          <li data-step="sweep">Sweep it down, then back up</li>
-          <li data-step="back">Blocked? Back up and try again</li>
-        </ol>
-        <figcaption>One cleaning cycle, simplified. <button class="sweep-toggle" type="button" hidden>Pause</button></figcaption>
-      </figure>
-
-      <h3>My code: sweeping a column</h3>
-      <p><code>sweepColumn()</code> drives until the bumper hits, backs off using the motor encoder, turns 180° and sweeps back.</p>
-      <pre class="code" aria-label="C++ excerpt from sweepColumn()"><code><span class="c-k">motors</span>.spin(forward, midSpeed, percent);
-<span class="c-k">while</span> (!Bumper3.pressing()) { wait(<span class="c-n">20</span>, msec); }
-<span class="c-k">motors</span>.stop(brake);
-
-<span class="c-c">// back off the wall using the motor encoder</span>
-leftMotor.resetPosition();
-<span class="c-k">motors</span>.spin(reverse, midSpeed, percent);
-<span class="c-k">while</span> (leftMotor.position(degrees) &gt; <span class="c-n">-86</span>) { wait(<span class="c-n">20</span>, msec); }</code></pre>
-      <p>I also wrote <code>howLong()</code>, which lets the user set a run time with the brain's buttons before the robot starts.</p>
-
-      <div class="split">
-        <div>
-          <h3>Results</h3>
-          <ul class="bullets">
-            <li>Met every requirement we set: start/stop, bumper sensing, drive stability, storage and path-finding</li>
-            <li>Covered about 80% of the test floor, estimated by eye rather than measured</li>
-            <li>Sweepers demonstrated without bristles, which would have caught on the carpet</li>
-          </ul>
-        </div>
-        <div>
-          <h3>What I'd do differently</h3>
-          <ul class="bullets">
-            <li>Confirm and measure real parts before designing around them</li>
-            <li>Test-print thin features first</li>
-            <li>Decide how to measure success (like coverage) before building</li>
-          </ul>
-        </div>
-      </div>
-      </div>
-    </section>
-
-    <!-- PROJECTS · blue face -->
-    <section class="face face-blue" id="projects" data-face="B" aria-labelledby="projects-title">
-      <div class="stage"><h2 id="projects-title">Projects</h2></div>
-      <div class="body">
-
-      <article class="project">
-        <div class="project-text">
-          <h3>Hand-Gesture System Controller</h3>
-          <p class="meta">Personal project · June 2026 to now</p>
-          <ul class="tags" aria-label="Tools"><li>Python</li><li>OpenCV</li><li>MediaPipe</li></ul>
-          <p>A computer vision tool that tracks my hand through the webcam and turns gestures into laptop controls: volume, screen brightness, scrolling and screenshots.</p>
-          <ul class="bullets">
-            <li>Tracks hand landmarks in real time and turns finger positions into inputs</li>
-            <li>Maps finger distances and gesture thresholds to operating system commands</li>
-            <li>Tuned the recognition logic so gestures respond quickly and trigger reliably</li>
-          </ul>
-        </div>
-        <figure class="shot shot-diagram">
-          <svg viewBox="0 0 240 280" role="img" aria-labelledby="hand-t">
-            <title id="hand-t">Diagram of a hand with 21 tracked landmark points connected along each finger</title>
-            <g class="bones" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="120,250 74,222 50,190 36,160 26,134"/>
-              <polyline points="120,250 92,160 84,118 80,92 77,68"/>
-              <polyline points="120,250 120,154 120,106 120,76 120,48"/>
-              <polyline points="120,250 146,160 152,116 155,88 158,64"/>
-              <polyline points="120,250 168,176 182,146 190,126 197,106"/>
-              <polyline points="92,160 120,154 146,160 168,176"/>
-            </g>
-            <line class="measure" x1="26" y1="134" x2="77" y2="68" stroke-width="2.5" stroke-dasharray="5 5"/>
-            <g class="joints">
-              <circle cx="120" cy="250" r="6"/>
-              <circle cx="74" cy="222" r="5"/><circle cx="50" cy="190" r="5"/><circle cx="36" cy="160" r="5"/><circle class="tip" cx="26" cy="134" r="7"/>
-              <circle cx="92" cy="160" r="5"/><circle cx="84" cy="118" r="5"/><circle cx="80" cy="92" r="5"/><circle class="tip" cx="77" cy="68" r="7"/>
-              <circle cx="120" cy="154" r="5"/><circle cx="120" cy="106" r="5"/><circle cx="120" cy="76" r="5"/><circle cx="120" cy="48" r="5"/>
-              <circle cx="146" cy="160" r="5"/><circle cx="152" cy="116" r="5"/><circle cx="155" cy="88" r="5"/><circle cx="158" cy="64" r="5"/>
-              <circle cx="168" cy="176" r="5"/><circle cx="182" cy="146" r="5"/><circle cx="190" cy="126" r="5"/><circle cx="197" cy="106" r="5"/>
-            </g>
-          </svg>
-          <figcaption>Illustration: the 21 landmarks MediaPipe tracks on a hand. Distances between points, like thumb to index, become controls.</figcaption>
-        </figure>
-      </article>
-
-      <article class="project">
-        <div class="project-text">
-          <h3>Line-Following Robot</h3>
-          <p class="meta">Team project · May to June 2025</p>
-          <ul class="tags" aria-label="Tools"><li>Arduino Uno</li><li>C++</li><li>Infrared sensing</li></ul>
-          <p>An autonomous robot car that tracks a black line, using real-time readings from an infrared sensor to adjust its motor speeds.</p>
-          <ul class="bullets">
-            <li>Programmed the robot in C++ to set motor speeds from sensor readings</li>
-            <li>Wired the motors, sensor and microcontroller together</li>
-            <li>Debugged code and wiring with teammates to make tracking more reliable</li>
-          </ul>
-        </div>
-        <figure class="shot">
-          <img src="assets/img/linefollower-arduino.webp" width="1200" height="832" alt="Red robot car chassis with an Arduino Uno taped on top and red, blue and white wires running to the motors and sensor." loading="lazy">
-          <figcaption>Arduino Uno on the chassis, with sensor and motor wiring</figcaption>
-        </figure>
-      </article>
-      <div class="pair">
-        <figure class="shot">
-          <img src="assets/img/linefollower-sensor.webp" width="959" height="1200" alt="Close-up of the infrared reflective sensor board and its blue adjustment potentiometer." loading="lazy">
-          <figcaption>Infrared sensor with its adjustment potentiometer</figcaption>
-        </figure>
-        <figure class="shot">
-          <img src="assets/img/linefollower-standoff.webp" width="1200" height="992" alt="The infrared sensor mounted low on a metal standoff at the front of the red chassis." loading="lazy">
-          <figcaption>Sensor on a standoff at the front of the chassis</figcaption>
-        </figure>
-      </div>
-      </div>
-    </section>
-
-    <!-- EXPERIENCE · orange face -->
-    <section class="face face-orange" id="experience" data-face="L" aria-labelledby="experience-title">
-      <div class="stage"><h2 id="experience-title">Experience</h2></div>
-      <div class="body">
-
-      <ol class="jobs">
-        <li class="job">
-          <div class="job-head">
-            <h3>Firmware Team Member</h3>
-            <p class="org">Waterloo Formula Electric · Waterloo, ON</p>
-            <p class="when"><time datetime="2026-09">Sep 2026</time> to now</p>
+    <!-- PROJECTS · each tile is a small working hologram -->
+    <section class="face" id="projects" data-face="B" aria-labelledby="projects-title">
+      <div class="stage"><h2 id="projects-title" data-letters>Projects</h2></div>
+      <div class="body board">
+        <a class="tile holo-tile t-sentinel" href="sentinel.html">
+          <canvas data-holo="sentinel" aria-hidden="true"></canvas>
+          <div class="tile-text">
+            <h3>Sentinel</h3>
+            <p>Arms itself when I walk away from my laptop, sounds a siren if someone moves it, and sends me their photo.</p>
+            <ul class="tags" aria-label="Tools"><li>Python</li><li>OpenCV</li><li>Flask</li><li>Multithreading</li></ul>
+            <span class="more">Open project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
           </div>
-          <ul class="bullets">
-            <li>Wrote an embedded C driver for an MCP4728 I2C digital-to-analog converter on an STM32, using STM32 HAL and FreeRTOS, as my firmware onboarding project</li>
-            <li>Configured GPIO and peripherals in STM32CubeMX and built firmware in a containerized environment</li>
-            <li>Submitted code through Git pull requests for hardware-in-the-loop (HIL) testing</li>
-          </ul>
+          <span class="read" aria-hidden="true">Armed</span>
+        </a>
+        <a class="tile holo-tile t-gesture" href="gesture-control.html">
+          <canvas data-holo="gesture" aria-hidden="true"></canvas>
+          <div class="tile-text">
+            <h3>Gesture Control</h3>
+            <p>Volume, brightness, scrolling and screenshots, using only my hands and a webcam.</p>
+            <ul class="tags" aria-label="Tools"><li>Python</li><li>MediaPipe</li><li>OpenCV</li></ul>
+            <span class="more">Open project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <span class="read" aria-hidden="true">Volume 50%</span>
+          <i class="level" aria-hidden="true"></i>
+        </a>
+        <a class="tile holo-tile t-morbius" href="morbius.html">
+          <canvas data-holo="morbius" aria-hidden="true"></canvas>
+          <div class="tile-text">
+            <h3>Morbius</h3>
+            <p>A vacuum robot that sweeps a room column by column and steers around obstacles.</p>
+            <ul class="tags" aria-label="Tools"><li>C++</li><li>SolidWorks</li><li>VEX IQ</li></ul>
+            <span class="more">Open project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <span class="read" aria-hidden="true">Swept 0%</span>
+        </a>
+        <a class="tile holo-tile t-line" href="line-follower.html">
+          <canvas data-holo="line" aria-hidden="true"></canvas>
+          <div class="tile-text">
+            <h3>Line-following robot</h3>
+            <p>An Arduino car that tracks a black line with an infrared sensor.</p>
+            <ul class="tags" aria-label="Tools"><li>Arduino</li><li>C++</li></ul>
+            <span class="more">Open project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <span class="read" aria-hidden="true">Bend the line</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="block" id="experience" data-face="L" aria-labelledby="experience-title">
+      <h2 id="experience-title" data-letters>Experience</h2>
+      <ol class="jobs">
+        <li class="job j-orange">
+          <div class="job-text">
+            <h3 data-letters>Firmware Team Member</h3>
+            <p class="org">Waterloo Formula Electric</p>
+            <p class="when"><time datetime="2026-09">Sep 2026</time> to now</p>
+            <ul class="lines">
+            <li data-words>Wrote a C driver on an STM32 that controls an MCP4728 digital-to-analog converter over I2C, using STM32 HAL and FreeRTOS, as my onboarding project</li>
+            <li data-words>Worked from the datasheet to write the functions that build, send and latch each output</li>
+            <li data-words>Set up pins and peripherals in CubeMX, built inside the team’s container setup and opened a pull request for testing on real hardware</li>
+            </ul>
+          </div>
+          <canvas data-holo="chip" aria-hidden="true"></canvas>
         </li>
-        <li class="job">
-          <div class="job-head">
-            <h3>Summer Camp Counselor</h3>
+        <li class="job j-blue">
+          <div class="job-text">
+            <h3 data-letters>Junior Web Developer</h3>
+            <p class="org">bizZone Inc. · Co-op, remote</p>
+            <p class="when"><time datetime="2025-02">Feb</time> to <time datetime="2025-06">Jun 2025</time></p>
+            <ul class="lines">
+            <li data-words>Created and adapted HTML and CSS pieces for client sites on bizZone’s platform</li>
+            <li data-words>Tested pages before and after they went live, logged bugs and confirmed the fixes</li>
+            <li data-words>Raised site problems at the team’s daily scrum</li>
+            </ul>
+          </div>
+          <canvas data-holo="web" aria-hidden="true"></canvas>
+        </li>
+        <li class="job j-green">
+          <div class="job-text">
+            <h3 data-letters>Camp Counsellor</h3>
             <p class="org">Camp Green Acres · Markham, ON</p>
             <p class="when"><time datetime="2026-06">Jun</time> to <time datetime="2026-08">Aug 2026</time></p>
+            <ul class="lines">
+            <li data-words>Looked after 12 campers aged 7 and 8 with another counsellor</li>
+            <li data-words>Covered their safety, attendance and daily schedule</li>
+            <li data-words>Sorted out disagreements and stayed calm and organized when plans changed</li>
+            </ul>
           </div>
-          <ul class="bullets">
-            <li>Led a group of 12 campers aged 7 to 8 with a co-counselor, responsible for safety, attendance, schedules and resolving conflicts</li>
-            <li>Adapted to changing situations and handled unexpected challenges while maintaining a safe and organized camp environment</li>
-          </ul>
-        </li>
-        <li class="job">
-          <div class="job-head">
-            <h3>Junior Web Developer (Co-op)</h3>
-            <p class="org">bizZone Inc. · Gormley, ON (remote)</p>
-            <p class="when"><time datetime="2025-02">Feb</time> to <time datetime="2025-06">Jun 2025</time></p>
-          </div>
-          <ul class="bullets">
-            <li>Built and customized HTML/CSS components and templates for client websites on the company's own web platform</li>
-            <li>QA tested staging and live sites, documenting defects and checking fixes before deployment</li>
-            <li>Reported findings and worked through site issues with the team in daily scrums</li>
-          </ul>
+          <canvas data-holo="camp" aria-hidden="true"></canvas>
         </li>
       </ol>
+    </section>
+
+    <section class="block" id="coursework" data-face="R" aria-labelledby="coursework-title">
+      <h2 id="coursework-title" data-letters>Relevant coursework</h2>
+      <div class="board">
+        <a class="tile holo-tile t-mte100" href="mte-100.html">
+          <canvas data-holo="shaft" aria-hidden="true"></canvas>
+          <div class="tile-text">
+            <h3 data-letters>MTE 100</h3>
+            <p data-words>Mechanical design in SolidWorks and AutoCAD. This is my shaft guide, going from drawing to solid part.</p>
+            <span class="more">See the CAD work <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <span class="read" aria-hidden="true">Drawing</span>
+        </a>
+        <a class="tile t-code" href="morbius.html">
+          <div class="tile-text">
+            <h3 data-letters>MTE 121</h3>
+            <p data-words>Programming in C++, put to work on Morbius, the final project for both courses.</p>
+            <span class="more">See Morbius <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="run" aria-hidden="true">
+            <div class="lane"><i class="bot"></i><i class="lane-wall"></i></div>
+            <pre><code><span class="ln">motors.spin(forward,</span><span class="ln">  midSpeed, percent);</span><span class="ln">while (!Bumper3.pressing()) {</span><span class="ln">  wait(20, msec);</span><span class="ln">}</span><span class="ln">motors.stop(brake);</span></code></pre>
+          </div>
+        </a>
       </div>
     </section>
 
-    <!-- SKILLS · green face -->
-    <section class="face face-green" id="skills" data-face="F" aria-labelledby="skills-title">
-      <div class="stage"><h2 id="skills-title">Skills</h2></div>
-      <div class="body">
-      <dl class="skills">
-        <div>
-          <dt>Embedded and electrical</dt>
-          <dd><ul class="tags"><li>STM32</li><li>Embedded C</li><li>FreeRTOS</li><li>STM32 HAL</li><li>STM32CubeMX</li><li>I2C</li><li>GPIO</li><li>Arduino</li><li>VEX Robotics</li><li>Sensors and motors</li><li>Circuit wiring</li></ul></dd>
+    <section class="block" id="skills" data-face="F" aria-labelledby="skills-title">
+      <h2 id="skills-title" data-letters>Skills</h2>
+      <p class="hint">Turn a sticker over to see where I used it.</p>
+      <div class="skills">
+        <div class="skill-row s-red">
+          <h3>Languages</h3>
+          <ul><li style="--i:0"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">C</span><span class="sk-b"><span class="sr">, used in </span>Formula Electric</span></span></button></li><li style="--i:1"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">C++</span><span class="sk-b"><span class="sr">, used in </span>Morbius, Line follower</span></span></button></li><li style="--i:2"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">Python</span><span class="sk-b"><span class="sr">, used in </span>Sentinel, Gesture Control</span></span></button></li><li style="--i:3"><span class="sk sk-plain"><span class="sk-in"><span class="sk-f">Java</span></span></span></li><li style="--i:4"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">HTML/CSS</span><span class="sk-b"><span class="sr">, used in </span>bizZone</span></span></button></li></ul>
         </div>
-        <div>
-          <dt>Languages</dt>
-          <dd><ul class="tags"><li>C</li><li>C++</li><li>Python</li><li>Java</li><li>HTML/CSS</li></ul></dd>
+        <div class="skill-row s-orange">
+          <h3>Embedded and electrical</h3>
+          <ul><li style="--i:0"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">STM32</span><span class="sk-b"><span class="sr">, used in </span>Formula Electric</span></span></button></li><li style="--i:1"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">Embedded C</span><span class="sk-b"><span class="sr">, used in </span>Formula Electric</span></span></button></li><li style="--i:2"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">STM32 HAL</span><span class="sk-b"><span class="sr">, used in </span>Formula Electric</span></span></button></li><li style="--i:3"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">STM32CubeMX</span><span class="sk-b"><span class="sr">, used in </span>Formula Electric</span></span></button></li><li style="--i:4"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">FreeRTOS</span><span class="sk-b"><span class="sr">, used in </span>Formula Electric</span></span></button></li><li style="--i:5"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">I2C</span><span class="sk-b"><span class="sr">, used in </span>Formula Electric</span></span></button></li><li style="--i:6"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">GPIO</span><span class="sk-b"><span class="sr">, used in </span>Formula Electric</span></span></button></li><li style="--i:7"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">Arduino</span><span class="sk-b"><span class="sr">, used in </span>Line follower</span></span></button></li><li style="--i:8"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">VEX IQ</span><span class="sk-b"><span class="sr">, used in </span>Morbius</span></span></button></li><li style="--i:9"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">Sensors and motors</span><span class="sk-b"><span class="sr">, used in </span>Morbius, Line follower</span></span></button></li><li style="--i:10"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">Circuit wiring</span><span class="sk-b"><span class="sr">, used in </span>Morbius, Line follower</span></span></button></li></ul>
         </div>
-        <div>
-          <dt>CAD and fabrication</dt>
-          <dd><ul class="tags"><li>SolidWorks</li><li>AutoCAD</li><li>3D printing</li><li>Machine shop</li></ul></dd>
+        <div class="skill-row s-blue">
+          <h3>CAD and fabrication</h3>
+          <ul><li style="--i:0"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">SolidWorks parts</span><span class="sk-b"><span class="sr">, used in </span>MTE 100, Morbius</span></span></button></li><li style="--i:1"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">Assemblies</span><span class="sk-b"><span class="sr">, used in </span>MTE 100</span></span></button></li><li style="--i:2"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">Drawings with GD&amp;T</span><span class="sk-b"><span class="sr">, used in </span>MTE 100</span></span></button></li><li style="--i:3"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">AutoCAD</span><span class="sk-b"><span class="sr">, used in </span>MTE 100</span></span></button></li><li style="--i:4"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">3D printing</span><span class="sk-b"><span class="sr">, used in </span>Morbius</span></span></button></li><li style="--i:5"><span class="sk sk-plain"><span class="sk-in"><span class="sk-f">Machine shop</span></span></span></li></ul>
         </div>
-        <div>
-          <dt>Tools</dt>
-          <dd><ul class="tags"><li>Git</li><li>Docker</li><li>OpenCV</li><li>MediaPipe</li><li>VS Code</li></ul></dd>
+        <div class="skill-row s-yellow">
+          <h3>Tools</h3>
+          <ul><li style="--i:0"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">Git</span><span class="sk-b"><span class="sr">, used in </span>Formula Electric</span></span></button></li><li style="--i:1"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">Docker</span><span class="sk-b"><span class="sr">, used in </span>Formula Electric</span></span></button></li><li style="--i:2"><span class="sk sk-plain"><span class="sk-in"><span class="sk-f">VS Code</span></span></span></li><li style="--i:3"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">OpenCV</span><span class="sk-b"><span class="sr">, used in </span>Sentinel, Gesture Control</span></span></button></li><li style="--i:4"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">MediaPipe</span><span class="sk-b"><span class="sr">, used in </span>Gesture Control</span></span></button></li></ul>
         </div>
-      </dl>
+        <div class="skill-row s-green">
+          <h3>Testing and documentation</h3>
+          <ul><li style="--i:0"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">QA testing</span><span class="sk-b"><span class="sr">, used in </span>bizZone</span></span></button></li><li style="--i:1"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">Defect logging</span><span class="sk-b"><span class="sr">, used in </span>bizZone</span></span></button></li><li style="--i:2"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">Reading datasheets</span><span class="sk-b"><span class="sr">, used in </span>Formula Electric</span></span></button></li><li style="--i:3"><button class="sk" type="button"><span class="sk-in"><span class="sk-f">Technical report writing</span><span class="sk-b"><span class="sr">, used in </span>Morbius</span></span></button></li></ul>
+        </div>
       </div>
     </section>
 
-    <!-- CONTACT · yellow face -->
-    <section class="face face-yellow" id="contact" data-face="D" aria-labelledby="contact-title">
-      <div class="stage"><h2 id="contact-title">Contact</h2></div>
-      <div class="body">
-      <p class="contact-line">Let's solve something together.</p>
-      <a class="mail" href="mailto:s4abrar@uwaterloo.ca">s4abrar@uwaterloo.ca</a>
-      <div class="actions">
+    <section class="block" id="contact" data-face="D" aria-labelledby="contact-title">
+      <h2 id="contact-title" data-letters>Contact</h2>
+      <div class="board">
+        <div class="tile t-contact c-yellow">
+          <p class="contact-line">Let's solve something together.</p>
+          <div>
+            <a class="mail" href="mailto:s4abrar@uwaterloo.ca">s4abrar@uwaterloo.ca</a>
+            <div class="actions">
         <a class="btn" href="https://www.linkedin.com/in/subhanabrar" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h3.5v11H4zM5.75 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.3v1.6c.5-.9 1.7-1.9 3.5-1.9 3.4 0 4.2 2.2 4.2 5V20h-3.5v-5.4c0-1.3 0-3-1.8-3s-2.2 1.4-2.2 2.9V20H10z" fill="currentColor"/></svg>
           LinkedIn
@@ -365,6 +252,8 @@ leftMotor.resetPosition();
           Portfolio
         </a>
       </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -372,8 +261,9 @@ leftMotor.resetPosition();
   <p class="copied" id="copied" role="status"></p>
 
   <script src="email.js" type="module"></script>
+  <script src="text.js" type="module"></script>
+  <script src="wall.js" type="module"></script>
   <script src="main.js" type="module"></script>
-  <script src="blend.js" type="module"></script>
-  <script src="sweep.js" type="module"></script>
+  <script src="tiles.js" type="module"></script>
 </body>
 </html>

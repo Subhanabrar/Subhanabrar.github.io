@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" style="--accent:#ffb340">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Morbius · Subhan Abrar</title>
+  <meta name="description" content="Morbius is an autonomous vacuum robot that sweeps a room column by column, steers around obstacles and collects loose debris.">
+  <meta name="theme-color" content="#05070a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/saira-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="project.css">
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+</head>
+<body class="morbius">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="bar glass" aria-label="Site">
+    <a href="index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> All projects</a>
+    <a href="index.html">Subhan Abrar</a>
+  </nav>
+  <main id="main">
+    <section class="hero hero-split">
+      <div class="hero-text">
+        <h1 data-letters>Morbius</h1>
+        <p class="lede">An autonomous vacuum robot that sweeps a room column by column, steers around obstacles and collects loose debris.</p>
+        <p class="meta">MTE 100 / 121 final project, team of 4, Fall 2026</p>
+        <ul class="tags" aria-label="Tools"><li>VEX IQ</li><li>C++</li><li>SolidWorks</li><li>3D printing</li><li>Wiring</li></ul>
+      </div>
+      <figure class="robot-video">
+        <video controls playsinline preload="none" width="720" height="1280" poster="assets/img/morbius-demo-poster.webp" aria-label="Demo video: Morbius driving around a carpeted room, bumping into walls and turning. No sound.">
+          <source src="assets/video/morbius-demo.mp4" type="video/mp4">
+          <a href="assets/video/morbius-demo.mp4">Download the demo video</a>
+        </video>
+        <figcaption>Our demo run: Morbius finding its way around obstacles on its own</figcaption>
+      </figure>
+    </section>
+
+    <section class="why">
+      <h2 data-letters>The problem</h2>
+      <p class="big" data-words>People with limited time or mobility need a way to keep floors free of debris without constant manual effort, especially in rooms with furniture in the way.</p>
+      <p class="gap" data-words>Our goal was a proof of concept that could navigate an unfamiliar, obstacle-filled room and collect and store loose debris.</p>
+    </section>
+
+    <section class="two">
+      <h2 data-letters>My part</h2>
+      <ul class="bullets"><li data-words>Designed and 3D printed the vacuum system, with a teammate</li><li data-words>Brainstormed the path-finding algorithm with the team</li><li data-words>Wrote <code>sweepColumn()</code> and <code>howLong()</code> in C++</li></ul>
+    </section>
+
+    <section>
+      <div class="walk">
+        <div class="walk-head">
+          <h2 data-letters>How it cleans a room</h2>
+        </div>
+        <ol class="acts" data-acts>
+          <li>No map, no memory. The robot starts in the bottom left corner, drives until the bumper hits, then works across the room one column at a time.</li>
+          <li>If it can't move right, it backs down the column and tries again.</li>
+          <li>When it runs out of moves, it starts a new cycle facing a new direction.</li>
+        </ol>
+      </div>
+      <div class="sim glass">
+        <canvas id="room" tabindex="0" role="img" aria-label="Top-down room simulator. Click floor squares to add or remove furniture, or use the arrow keys and Enter."></canvas>
+        <div class="sim-bar">
+          <div class="btns">
+            <button class="b" type="button" data-room="living" aria-pressed="true">Living room</button>
+            <button class="b" type="button" data-room="divider" aria-pressed="false">Room divider</button>
+            <button class="b" type="button" data-room="empty" aria-pressed="false">Empty room</button>
+            <button class="b" type="button" id="again">Run again</button>
+          </div>
+          <p class="sim-out" id="simOut"></p>
+        </div>
+      </div>
+      <p class="muted gap" data-words>Click the floor to add or remove furniture. This is a simplified grid version of our algorithm, not a recording of the robot. On the real floor we covered about 80%, estimated by eye.</p>
+    </section>
+
+    <section class="two mid">
+      <div class="prose">
+        <h2 data-letters>My code: sweeping a column</h2>
+        <p data-words>The first half of <code>sweepColumn()</code> turns the robot into the column, then drives until the bumper hits. The inertial sensor measures the turn and the encoders measure distance.</p>
+        <p data-words>The turn stops at 85.5 degrees, slightly before 90. <code>howLong()</code> lets the user set a run time with the brain's buttons before the robot starts.</p>
+      </div>
+      <figure><pre class="code glass" tabindex="0"><code>BrainInertial.<span class="f">resetRotation</span>();
+leftMotor.<span class="f">spin</span>(forward, lowSpeed, percent);
+rightMotor.<span class="f">spin</span>(reverse, lowSpeed, percent);
+<span class="k">while</span> (BrainInertial.<span class="f">rotation</span>(degrees) &lt; <span class="n">85.5</span>) {
+    <span class="f">wait</span>(<span class="n">20</span>, msec);
+}
+motors.<span class="f">stop</span>(brake);
+<span class="f">wait</span>(<span class="n">100</span>,msec);
+
+motors.<span class="f">spin</span>(forward, midSpeed, percent);
+<span class="k">while</span> (!Bumper3.<span class="f">pressing</span>()) {
+    <span class="f">wait</span>(<span class="n">20</span>, msec);
+}
+motors.<span class="f">stop</span>(brake);</code></pre><figcaption>Excerpt from sweepColumn(), C++ on the VEX IQ brain</figcaption></figure>
+    </section>
+
+    <section class="story apart">
+      <div class="story-stage">
+        <div class="vac">
+          <canvas id="vac" role="img" aria-label="Hologram of the vacuum unit. It separates into seven parts: intake tube, storage container, mesh, top lid, fan cylinder, centrifugal fan and motor cylinder."></canvas>
+          <label class="pinch">Pull it apart<input id="explode" type="range" min="0" max="100" value="100"></label>
+        </div>
+      </div>
+      <div>
+        <h2 data-letters>The vacuum, taken apart</h2>
+        <ol class="acts" data-acts>
+          <li><p>The design had seven parts: intake tube, storage container, mesh, motor cylinder, fan cylinder, top lid and a centrifugal fan. The hologram is a simplified model of how they fit.</p></li>
+          <li><h3>First idea: the Venturi effect</h3><p>It gives very little suction without powerful motors, so we redesigned the unit so a fan draws air straight through it.</p></li>
+          <li><h3>Then the fan failed</h3><p>The printed blades were too thin, and a suitable motor and battery would not fit on the robot. After advice from a professor, we switched to a 12 V computer fan, a 12 V battery pack, a switch and three wire block connectors.</p></li>
+          <li><h3>It worked</h3><p>It picked up small pieces of paper, enough for a proof of concept.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="two">
+        <figure><img src="assets/img/morbius-electrical.webp" width="469" height="647" alt="Computer fan mounted on the printed vacuum housing, wired to a switch, wire block connectors and an AA battery pack." loading="lazy"><figcaption>The 12 V fan, battery pack and wiring</figcaption></figure>
+        <figure><img src="assets/img/morbius-robot.webp" width="486" height="648" alt="The finished robot seen from above, with the grey vacuum unit tilted across the back." loading="lazy"><figcaption>The vacuum mounted on the robot, tilted toward the floor</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-letters>Building the robot</h2>
+      <div class="two gap">
+        <div class="rows">
+          <figure><img src="assets/img/morbius-chassis.webp" width="673" height="592" alt="Front view of the raised chassis with a full-width bumper bar and orange sweeper gears." loading="lazy"><figcaption>The raised chassis and full-width bumper</figcaption></figure>
+          <div class="prose">
+            <h3>Bumper</h3>
+            <p data-words>A full-width bar with rods, so a hit anywhere along it presses one sensor.</p>
+            <h3>Sweepers</h3>
+            <p data-words>One motor drives both through a chain. A meshed gear pair reverses one side, so both push debris toward the centre. That freed a motor, but a jam on one side stops both.</p>
+          </div>
+        </div>
+        <div class="rows">
+          <div class="prose">
+            <h3>Chassis</h3>
+            <p data-words>Our first flat chassis left no room for the sweepers. We raised the body, linked the wheels to the motors with three gears at the same ratio, and lowered the rear omni wheels to match. With two drive wheels and two omni wheels, it turns in place.</p>
+          </div>
+          <figure><img src="assets/img/morbius-top.webp" width="477" height="597" alt="Top view of the chassis with handwritten labels: raised wheels, brain platform, battery compartment, vacuum platform and omni wheels." loading="lazy"><figcaption>Top view, labelled by the team</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-letters>Did it meet the goals?</h2>
+      <table class="table">
+        <thead><tr><th scope="col">Requirement</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Cover about 80% of the room</th><td>Met, estimated by eye rather than measured</td></tr>
+          <tr><th scope="row">Start with a button or remote</th><td>Met</td></tr>
+          <tr><th scope="row">Detect obstacles, including near the bumper edges</th><td>Met</td></tr>
+          <tr><th scope="row">Drive straight and turn correctly</th><td>Met</td></tr>
+          <tr><th scope="row">Collect and store debris</th><td>Suction picked up small paper pieces. The sweepers had no bristles, which would have caught on the carpet.</td></tr>
+          <tr><th scope="row">Find its own path with minimal human help</th><td>Met</td></tr>
+        </tbody>
+      </table>
+      <p class="muted gap" data-words>The biggest limit is the lack of a map. In rooms with narrow or enclosed areas the robot can miss large sections, which you can see in the simulator with the room divider.</p>
+    </section>
+
+    <section class="two">
+      <h2 data-letters>What I learned</h2>
+      <ul class="bullets"><li data-words>Measure real parts before designing around them, and test-print thin features</li><li data-words>Decide how to measure success before building</li><li data-words>Ask professors for feedback early</li><li data-words>Test functions one at a time</li><li data-words>Next: mapping, carpet-safe bristles and automatic fan switching</li></ul>
+    </section>
+
+    <section class="two">
+      <h2 data-letters>Timeline</h2>
+      <table class="table" style="margin-top:0">
+        <thead><tr><th scope="col">Milestone</th><th scope="col">Planned</th><th scope="col">Actual</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Robot design</th><td>Oct 19</td><td>Nov 13</td></tr>
+          <tr><th scope="row">Vacuum system</th><td>Nov 13</td><td>Nov 20</td></tr>
+          <tr><th scope="row">Software integration</th><td>Nov 24</td><td>Nov 26</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <footer class="next">
+    <a class="glass" href="line-follower.html"><span>Next project</span><strong>Line-following robot</strong></a>
+    <a class="glass" href="mailto:s4abrar@uwaterloo.ca"><span>Email me</span><strong>s4abrar@<wbr>uwaterloo.ca</strong></a>
+  </footer>
+  <p class="copied" id="copied" role="status"></p>
+  <script src="email.js" type="module"></script>
+  <script src="text.js" type="module"></script>
+  <script src="morbius.js" type="module"></script>
+</body>
+</html>

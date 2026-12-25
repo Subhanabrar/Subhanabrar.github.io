@@ -12,7 +12,7 @@ const euler = (x, y) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y
 // view = rotation that brings this face to the front, label upright
 export const FACES = {
   U: { n: Y.clone(),          view: euler(Math.PI / 2, 0),  color: '#f3f4f6', ink: '#121214', label: 'Home' },
-  R: { n: X.clone(),          view: euler(0, -Math.PI / 2), color: '#b90f2b', ink: '#ffffff', label: 'Morbius' },
+  R: { n: X.clone(),          view: euler(0, -Math.PI / 2), color: '#b90f2b', ink: '#ffffff', label: 'Coursework' },
   B: { n: Z.clone().negate(), view: euler(0, Math.PI),      color: '#0b4fc0', ink: '#ffffff', label: 'Projects' },
   L: { n: X.clone().negate(), view: euler(0, Math.PI / 2),  color: '#ff6a13', ink: '#121214', label: 'Experience' },
   F: { n: Z.clone(),          view: euler(0, 0),            color: '#00a564', ink: '#121214', label: 'Skills' },
@@ -36,8 +36,8 @@ function labelTexture(text, ink) {
   g.fillStyle = ink;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  let px = 110;
-  do { g.font = `800 ${px}px Unbounded, sans-serif`; px -= 4; } while (g.measureText(text).width > 440);
+  g.fontStretch = 'expanded'; let px = 120;
+  do { g.font = `600 ${px}px Saira, sans-serif`; px -= 4; } while (g.measureText(text).width > 440);
   g.fillText(text, 256, 262);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
@@ -59,12 +59,16 @@ export function createCube(canvas) {
   const key = new THREE.DirectionalLight('#ffffff', 2.4);
   key.position.set(-3, 5, 8);
   scene.add(key);
+  // cool light from behind, so the black plastic stands off the dark wall
+  const rim = new THREE.DirectionalLight('#a9c4ff', 3.2);
+  rim.position.set(6, 3, -6);
+  scene.add(rim);
 
   // ---------- 26 cubies ----------
   const root = new THREE.Group();
   scene.add(root);
   const bodyGeo = new RoundedBoxGeometry(0.985, 0.985, 0.985, 4, 0.1);
-  const bodyMat = new THREE.MeshStandardMaterial({ color: '#141416', roughness: 0.38 });
+  const bodyMat = new THREE.MeshStandardMaterial({ color: '#1a1b20', roughness: 0.3 });
   const stickerGeo = new THREE.ExtrudeGeometry(roundedSquare(0.8, 0.13), {
     depth: 0.012, bevelEnabled: true, bevelSize: 0.015, bevelThickness: 0.012, bevelSegments: 3, curveSegments: 8,
   });
@@ -111,7 +115,7 @@ export function createCube(canvas) {
       spin: (rnd() < 0.5 ? -1 : 1) * (1.5 + rnd() * 3),
     });
   }
-  document.fonts.load('800 100px Unbounded').catch(() => {}).then(() => {
+  document.fonts.load('600 100px Saira').catch(() => {}).then(() => {
     for (const [mat, f, lb] of labels) { mat.map = labelTexture(f.label, f.ink); mat.needsUpdate = true; lb.visible = true; }
   });
 

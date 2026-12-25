@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" style="--accent:#ff7a45">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Line-following robot · Subhan Abrar</title>
+  <meta name="description" content="An autonomous Arduino robot car that tracks a black line with an infrared sensor.">
+  <meta name="theme-color" content="#05070a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/saira-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="project.css">
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+</head>
+<body class="line">
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="bar glass" aria-label="Site">
+    <a href="index.html#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> All projects</a>
+    <a href="index.html">Subhan Abrar</a>
+  </nav>
+  <main id="main">
+    <section class="hero hero-split">
+      <div class="hero-text">
+        <h1 data-letters>Line-following robot</h1>
+        <p class="lede">An autonomous robot car that tracks a black line, using real-time readings from an infrared sensor to adjust its motor speeds.</p>
+        <p class="meta">Team project, May to June 2025</p>
+        <ul class="tags" aria-label="Tools"><li>Arduino Uno</li><li>C++</li><li>Infrared sensing</li></ul>
+      </div>
+      <figure><img src="assets/img/linefollower-arduino.webp" width="1200" height="832" alt="Red robot car chassis with an Arduino Uno taped on top and red, blue and white wires running to the motors and sensor."><figcaption>Arduino Uno on the chassis, with sensor and motor wiring</figcaption></figure>
+    </section>
+    <section class="walk">
+      <div class="walk-head"><h2 data-letters>What I did</h2></div>
+      <ul class="acts" data-acts>
+        <li>Programmed the robot in C++ to set motor speeds from sensor readings</li>
+        <li>Wired the motors, sensor and microcontroller together</li>
+        <li>Debugged code and wiring with teammates to make tracking more reliable</li>
+      </ul>
+    </section>
+    <section class="two">
+      <figure><img src="assets/img/linefollower-sensor.webp" width="959" height="1200" alt="Close-up of the infrared reflective sensor board and its blue adjustment potentiometer." loading="lazy"><figcaption>Infrared sensor with its adjustment potentiometer</figcaption></figure>
+      <figure><img src="assets/img/linefollower-standoff.webp" width="1200" height="992" alt="The infrared sensor mounted low on a metal standoff at the front of the red chassis." loading="lazy"><figcaption>Sensor on a standoff at the front of the chassis</figcaption></figure>
+    </section>
+  </main>
+  <footer class="next">
+    <a class="glass" href="sentinel.html"><span>Next project</span><strong>Sentinel</strong></a>
+    <a class="glass" href="mailto:s4abrar@uwaterloo.ca"><span>Email me</span><strong>s4abrar@<wbr>uwaterloo.ca</strong></a>
+  </footer>
+  <p class="copied" id="copied" role="status"></p>
+  <script src="email.js" type="module"></script>
+  <script src="text.js" type="module"></script>
+
+</body>
+</html>
